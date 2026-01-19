@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Objetos Perdidos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Barra lateral izquierda -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h1>Objetos<span>Perdidos</span></h1>
+                <p>Panel de búsqueda y gestión</p>
+            </div>
+            
+            <div class="separator"></div>
+            
+            <nav class="nav-tabs">
+                <div class="nav-section">
+                    <h3><i class="fas fa-bars"></i> MENÚ PRINCIPAL</h3>
+                    <button class="tab-button active" data-tab="inicio">
+                        <i class="fas fa-home"></i>
+                        <span class="btn-text">Inicio</span>
+                        <span class="notification">3</span>
+                    </button>
+                    
+                    <button class="tab-button" data-tab="buscar">
+                        <i class="fas fa-search"></i>
+                        <span class="btn-text">Buscar Objetos</span>
+                    </button>
+                    
+                    <button class="tab-button" data-tab="reportar">
+                        <i class="fas fa-project-diagram"></i>
+                        <span class="btn-text">Reportar Objeto</span>
+                        <span class="notification new">Nuevo</span>
+                    </button>
+                    
+                    <button class="tab-button" data-tab="contacto">
+                        <i class="fas fa-envelope"></i>
+                        <span class="btn-text">Contacto</span>
+                    </button>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-user-cog"></i> CONFIGURACIÓN</h3>
+                    <button class="tab-button" data-tab="ajustes">
+                        <i class="fas fa-sliders-h"></i>
+                        <span class="btn-text">Ajustes</span>
+                    </button>
+                    
+                    <button class="tab-button" data-tab="ayuda">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="btn-text">Ayuda</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Usuario+Demo&background=3498db&color=fff&size=40" alt="Avatar">
+                </div>
+                <div class="user-info">
+                    <h4>Usuario Demo</h4>
+                    <p>Administrador</p>
+                </div>
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span>Panel de Control</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span id="current-tab">Inicio</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-btn notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    <button class="header-btn theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Contenido de pestañas -->
+            <section id="inicio" class="tab-content active">
+                <div class="content-header">
+                    <h2><i class="fas fa-home"></i> Panel de Objetos Perdidos</h2>
+                    <p>Sistema de gestión y búsqueda de objetos extraviados</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: rgba(52, 152, 219, 0.1); color: #3498db;">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>254</h3>
+                            <p>Objetos Encontrados Hoy</p>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 5
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: rgba(155, 89, 182, 0.1); color: #9b59b6;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,252</h3>
+                            <p>Usuarios Conectados</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: rgba(241, 196, 15, 0.1); color: #f1c40f;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>50</h3>
+                            <p>Objetos Perdidos Hoy</p>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-row">
+                    <div class="content-box">
+                        <h3><i class="fas fa-info-circle"></i> ¿Cómo usar este panel?</h3>
+                        <p>Este sistema te permite gestionar y buscar objetos perdidos de manera eficiente.</p>
+                        <ul>
+                            <li><strong>Buscar Objetos:</strong> Encuentra objetos perdidos por categoría o palabra clave</li>
+                            <li><strong>Reportar Objeto:</strong> Reporta un objeto perdido o encontrado</li>
+                            <li><strong>Notificaciones:</strong> Recibe alertas cuando se encuentre un objeto que reportaste</li>
+                            <li><strong>Gestión:</strong> Administra y organiza todos los objetos reportados</li>
+                        </ul>
+                        <p>Haz clic en cualquier botón de la barra lateral para cambiar de sección.</p>
+                    </div>
+                    
+                    <div class="content-box">
+                        <h3><i class="fas fa-history"></i> Actividad Reciente</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <i class="fas fa-user-plus activity-icon success"></i>
+                                <div>
+                                    <p>Nuevo usuario registrado</p>
+                                    <span class="activity-time">Hace 15 minutos</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-box activity-icon primary"></i>
+                                <div>
+                                    <p>Objeto perdido encontrado</p>
+                                    <span class="activity-time">Hace 2 horas</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-check-circle activity-icon warning"></i>
+                                <div>
+                                    <p>Objeto entregado a Juan</p>
+                                    <span class="activity-time">Ayer, 14:30</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-exclamation-triangle activity-icon info"></i>
+                                <div>
+                                    <p>Nuevo objeto reportado</p>
+                                    <span class="activity-time">Ayer, 10:15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-row">
+                    <div class="image-text-card">
+                        <div class="card-image">
+                            <img src="https://media.istockphoto.com/id/1271880340/es/vector/icono-de-vector-de-l%C3%ADnea-de-art%C3%ADculos-perdidos-elementos-no-identificados-delinean-el-icono.jpg?s=612x612&w=0&k=20&c=t1nb9QzNjpY_O4yleeDUmuu2eb16FF1qP0Hf8sxMkAk=" alt="Reportar objeto perdido">
+                        </div>
+                        <div class="card-content">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Reportar Objeto Perdido</h3>
+                            <p>Si has perdido algún objeto, repórtalo aquí para que podamos ayudarte a encontrarlo.</p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Búsqueda activa en el sistema</li>
+                                <li><i class="fas fa-check-circle"></i> Notificaciones automáticas</li>
+                                <li><i class="fas fa-check-circle"></i> Asistencia personalizada</li>
+                            </ul>
+                            <button class="card-btn" onclick="location.href='#reportar'">
+                                <i class="fas fa-exclamation-triangle"></i> Reportar Objeto Perdido
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="image-text-card">
+                        <div class="card-image">
+                            <img src="https://media.istockphoto.com/id/1251414285/es/vector/icono-de-lupa-y-s%C3%ADmbolo-de-marca-de-verificaci%C3%B3n-lupa-con-marca-de-verificaci%C3%B3n-verde.jpg?s=170667a&w=0&k=20&c=neEjEs_9LvdKWQHVRPri-Xicr64FAH1xePEWrdLDk1E=" alt="Reportar objeto encontrado">
+                        </div>
+                        <div class="card-content">
+                            <h3><i class="fas fa-hand-holding"></i> Reportar Objeto Encontrado</h3>
+                            <p>Si has encontrado un objeto que no es tuyo, repórtalo aquí para devolverlo a su dueño.</p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Registro seguro del objeto</li>
+                                <li><i class="fas fa-check-circle"></i> Conexión con el dueño</li>
+                                <li><i class="fas fa-check-circle"></i> Proceso de entrega seguro</li>
+                            </ul>
+                            <button class="card-btn" onclick="location.href='#reportar'">
+                                <i class="fas fa-hand-holding"></i> Reportar Objeto Encontrado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="buscar" class="tab-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-search"></i> Buscar Objetos Perdidos</h2>
+                    <p>Busca objetos perdidos por categoría o palabra clave</p>
+                </div>
+                
+                <!-- Barra de búsqueda y filtros -->
+                <div class="search-section">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Buscar objetos perdidos...">
+                        <button class="search-btn">Buscar</button>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <div class="filter-group">
+                            <h4><i class="fas fa-filter"></i> Filtrar por categoría:</h4>
+                            <div class="category-filters">
+                                <button class="category-btn active" data-category="todos">Todos</button>
+                                <button class="category-btn" data-category="electronica">Electrónica</button>
+                                <button class="category-btn" data-category="papeleria">Papelería</button>
+                                <button class="category-btn" data-category="ropa">Ropa</button>
+                                <button class="category-btn" data-category="llaves">Llaves</button>
+                                <button class="category-btn" data-category="herramientas">Herramientas</button>
+                                <button class="category-btn" data-category="accesorios">Accesorios</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Resultados de búsqueda -->
+                <div class="search-results">
+                    <h3><i class="fas fa-box-open"></i> Objetos Encontrados</h3>
+                    <div class="objects-grid">
+                        
+                        <!-- Objeto 1: Cuaderno -->
+                        <div class="object-card" data-category="papeleria">
+                            <div class="object-header">
+                                <div class="object-category papeleria">
+                                    <i class="fas fa-book"></i> Papelería
+                                </div>
+                                <div class="object-date">12/05/2025</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Cuaderno Universitario</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Azul marino</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Salón 1P14</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Juan Perez</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Cuaderno de 100 hojas con espiral metálico. Tiene anotaciones de clases de matemáticas en las primeras páginas.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 2: Bolso -->
+                        <div class="object-card" data-category="ropa">
+                            <div class="object-header">
+                                <div class="object-category ropa">
+                                    <i class="fas fa-shopping-bag"></i> Ropa/Accesorio
+                                </div>
+                                <div class="object-date">20/11/2025</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Bolso de Mano</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Negro</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Salón 1P18</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Gabriel Rojas</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Bolso pequeño de cuero sintético con cierre de cremallera. Contiene algunos documentos personales.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 3: Artículos de papelería -->
+                        <div class="object-card" data-category="papeleria">
+                            <div class="object-header">
+                                <div class="object-category papeleria">
+                                    <i class="fas fa-pencil-alt"></i> Papelería
+                                </div>
+                                <div class="object-date">18/01/2026</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Regla, Lápices y Más</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Variado</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Salón 2P10</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Marcos Gil</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Conjunto de artículos de papelería que incluye: regla de 30cm, 3 lápices HB, 2 bolígrafos y un sacapuntas.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 4: Calculadora -->
+                        <div class="object-card" data-category="electronica">
+                            <div class="object-header">
+                                <div class="object-category electronica">
+                                    <i class="fas fa-calculator"></i> Electrónica
+                                </div>
+                                <div class="object-date">20/08/2025</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Calculadora Científica</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Negro</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Salón 4P07</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Pepe Frog</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Calculadora científica Casio modelo fx-991ES. Tiene una funda protectora azul.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 5: Lápices y marcadores -->
+                        <div class="object-card" data-category="papeleria">
+                            <div class="object-header">
+                                <div class="object-category papeleria">
+                                    <i class="fas fa-highlighter"></i> Papelería
+                                </div>
+                                <div class="object-date">15/09/2025</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Lápices y Marcadores</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Variados</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Salón 1440</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Maria Nunes</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Estuche con 5 lápices de colores y 3 marcadores fluorescentes (amarillo, rosa, verde).
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 6: Pendrive -->
+                        <div class="object-card" data-category="electronica">
+                            <div class="object-header">
+                                <div class="object-category electronica">
+                                    <i class="fas fa-usb"></i> Electrónica
+                                </div>
+                                <div class="object-date">05/07/2025</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Pendrive USB</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Azul claro</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Salón 4P12</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Sebastián Shum</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Memoria USB de 32GB marca Kingston. Tiene un llavero con forma de llave inglesa.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 7: Llaves -->
+                        <div class="object-card" data-category="llaves">
+                            <div class="object-header">
+                                <div class="object-category llaves">
+                                    <i class="fas fa-key"></i> Llaves
+                                </div>
+                                <div class="object-date">10/01/2026</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Llavero con Llaves</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Plateado</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Biblioteca Central</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Carlos Mendez</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Llavero metálico con 3 llaves (casa, auto, oficina) y un llavero de peluche pequeño.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Objeto 8: Herramienta -->
+                        <div class="object-card" data-category="herramientas">
+                            <div class="object-header">
+                                <div class="object-category herramientas">
+                                    <i class="fas fa-tools"></i> Herramientas
+                                </div>
+                                <div class="object-date">03/12/2025</div>
+                            </div>
+                            <div class="object-content">
+                                <h4>Destornillador Multiuso</h4>
+                                <div class="object-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-palette"></i>
+                                        <span><strong>Color:</strong> Rojo y negro</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span><strong>Lugar:</strong> Taller de Electrónica</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-user"></i>
+                                        <span><strong>Encontrado por:</strong> Ana Rodríguez</span>
+                                    </div>
+                                </div>
+                                <div class="object-description">
+                                    Destornillador con puntas intercambiables (Phillips, plano, Torx). Incluye estuche con 12 puntas diferentes.
+                                </div>
+                            </div>
+                            <div class="object-actions">
+                                <button class="action-btn claim-btn">
+                                    <i class="fas fa-hand-paper"></i> Reclamar
+                                </button>
+                                <button class="action-btn details-btn">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="reportar" class="tab-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-exclamation-circle"></i> Reportar Objeto</h2>
+                    <p>Reporta un objeto perdido o encontrado</p>
+                </div>
+                
+                <div class="report-container">
+                    <div class="report-options">
+                        <div class="report-option active" data-type="perdido">
+                            <div class="option-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>Reportar Objeto Perdido</h3>
+                            <p>He perdido un objeto y necesito ayuda para encontrarlo</p>
+                        </div>
+                        
+                        <div class="report-option" data-type="encontrado">
+                            <div class="option-icon">
+                                <i class="fas fa-hand-holding"></i>
+                            </div>
+                            <h3>Reportar Objeto Encontrado</h3>
+                            <p>He encontrado un objeto y quiero devolverlo a su dueño</p>
+                        </div>
+                    </div>
+                    
+                    <form class="report-form" id="report-form">
+                        <h3><i class="fas fa-edit"></i> Información del Objeto</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="object-name">Nombre del objeto *</label>
+                                <input type="text" id="object-name" placeholder="Ej: Cuaderno, Llaves, Teléfono..." required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="object-category">Categoría *</label>
+                                <select id="object-category" required>
+                                    <option value="">Seleccionar categoría</option>
+                                    <option value="electronica">Electrónica</option>
+                                    <option value="papeleria">Papelería</option>
+                                    <option value="ropa">Ropa</option>
+                                    <option value="llaves">Llaves</option>
+                                    <option value="herramientas">Herramientas</option>
+                                    <option value="accesorios">Accesorios</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="object-color">Color</label>
+                                <input type="text" id="object-color" placeholder="Color del objeto">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="object-date">Fecha *</label>
+                                <input type="date" id="object-date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="object-location">Lugar donde se perdió/encontró *</label>
+                            <input type="text" id="object-location" placeholder="Ej: Salón 1P14, Biblioteca, Cafetería..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="object-description">Descripción detallada *</label>
+                            <textarea id="object-description" placeholder="Describe el objeto, incluyendo marcas, características especiales, estado, etc..." rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-info">Información de contacto *</label>
+                            <input type="text" id="contact-info" placeholder="Tu nombre y teléfono o email" required>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Enviar Reporte
+                            </button>
+                            <p class="form-note">* Campos obligatorios. Nos pondremos en contacto contigo en cuanto tengamos información.</p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <section id="contacto" class="tab-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-envelope"></i> Contáctanos</h2>
+                    <p>¿Necesitas ayuda adicional? ¡Estamos aquí para ayudarte!</p>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3><i class="fas fa-info-circle"></i> Información de Contacto</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Oficina de Objetos Perdidos</h4>
+                                <p>Edificio Principal, Piso 1</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>0424-4123413566</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>objetosperdidos@universidad.edu</p>
+                                <p>soporte@objetosperdidos.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Horario de Atención</h4>
+                                <p>Lunes a Viernes: 8:00 - 18:00</p>
+                                <p>Sábados: 9:00 - 13:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form">
+                        <h3><i class="fas fa-paper-plane"></i> Envíanos un Mensaje</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre completo</label>
+                                <input type="text" id="name" placeholder="Tu nombre" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Correo electrónico</label>
+                                <input type="email" id="email" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <select id="subject" required>
+                                <option value="">Seleccionar asunto</option>
+                                <option value="consulta">Consulta general</option>
+                                <option value="reclamo">Reclamo por objeto</option>
+                                <option value="sugerencia">Sugerencia</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" placeholder="Describe tu consulta..." rows="6" required></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                            </button>
+                            <p class="form-note">Te responderemos en un plazo máximo de 24 horas.</p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Pestañas adicionales -->
+            <section id="ajustes" class="tab-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-sliders-h"></i> Ajustes</h2>
+                    <p>Configura tus preferencias y notificaciones</p>
+                </div>
+                <div class="content-box">
+                    <h3><i class="fas fa-bell"></i> Configuración de Notificaciones</h3>
+                    <div class="settings-option">
+                        <input type="checkbox" id="notif-email" checked>
+                        <label for="notif-email">Notificaciones por email</label>
+                    </div>
+                    <div class="settings-option">
+                        <input type="checkbox" id="notif-push" checked>
+                        <label for="notif-push">Notificaciones push en el sitio</label>
+                    </div>
+                    <div class="settings-option">
+                        <input type="checkbox" id="notif-matches">
+                        <label for="notif-matches">Alertas cuando haya coincidencias con mis objetos</label>
+                    </div>
+                    <button class="save-btn">Guardar Cambios</button>
+                </div>
+            </section>
+            
+            <section id="ayuda" class="tab-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-question-circle"></i> Ayuda y Preguntas Frecuentes</h2>
+                    <p>Encuentra respuestas a tus preguntas comunes</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>¿Cómo reclamo un objeto perdido?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Para reclamar un objeto, busca en la sección "Buscar Objetos", encuentra el objeto que crees que es tuyo y haz clic en el botón "Reclamar". Luego, proporciona información que demuestre que el objeto te pertenece.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>¿Qué debo hacer si encuentro un objeto?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Si encuentras un objeto, dirígete a la sección "Reportar Objeto" y selecciona "Reportar Objeto Encontrado". Proporciona todos los detalles posibles sobre el objeto y el lugar donde lo encontraste.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>¿Cuánto tiempo se guardan los objetos perdidos?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Los objetos perdidos se guardan por un período de 60 días. Si después de este tiempo no han sido reclamados, se donan a organizaciones benéficas o se desechan según corresponda.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Funcionalidad para cambiar entre pestañas
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const currentTabElement = document.getElementById('current-tab');
+            
+            // Mapeo de nombres de pestañas para el breadcrumb
+            const tabNames = {
+                'inicio': 'Inicio',
+                'buscar': 'Buscar Objetos',
+                'reportar': 'Reportar Objeto',
+                'contacto': 'Contacto',
+                'ajustes': 'Ajustes',
+                'ayuda': 'Ayuda'
+            };
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Obtener el ID de la pestaña objetivo
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remover clase active de todos los botones y contenidos
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Agregar clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    // Mostrar el contenido correspondiente
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Actualizar breadcrumb
+                    if (currentTabElement && tabNames[tabId]) {
+                        currentTabElement.textContent = tabNames[tabId];
+                    }
+                });
+            });
+            
+            // Toggle del menú en móviles
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('mobile-open');
+                });
+            }
+            
+            // Toggle de tema claro/oscuro
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    document.body.classList.toggle('dark-theme');
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('fa-moon')) {
+                        icon.classList.remove('fa-moon');
+                        icon.classList.add('fa-sun');
+                    } else {
+                        icon.classList.remove('fa-sun');
+                        icon.classList.add('fa-moon');
+                    }
+                });
+            }
+            
+            // Funcionalidad para filtrar objetos por categoría
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const objectCards = document.querySelectorAll('.object-card');
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            // Filtrar por categoría
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover clase active de todos los botones
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    // Agregar clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Mostrar u ocultar objetos según la categoría
+                    objectCards.forEach(card => {
+                        if (category === 'todos') {
+                            card.style.display = 'block';
+                        } else {
+                            const cardCategory = card.getAttribute('data-category');
+                            if (cardCategory === category) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Función de búsqueda por texto
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                objectCards.forEach(card => {
+                    const cardText = card.textContent.toLowerCase();
+                    if (cardText.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Evento para botón de búsqueda
+            if (searchBtn) {
+                searchBtn.addEventListener('click', performSearch);
+            }
+            
+            // Evento para Enter en el input de búsqueda
+            if (searchInput) {
+                searchInput.addEventListener('keyup', function(event) {
+                    if (event.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+            
+            // Botones de acción en las tarjetas
+            const claimBtns = document.querySelectorAll('.claim-btn');
+            const detailsBtns = document.querySelectorAll('.details-btn');
+            
+            claimBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const objectTitle = this.closest('.object-card').querySelector('h4').textContent;
+                    alert(`Has reclamado el objeto: "${objectTitle}".\n\nPor favor, contacta con la oficina de objetos perdidos para proceder con la entrega.\n\nTeléfono: +1 (123) 456-7890\nEmail: objetosperdidos@universidad.edu`);
+                });
+            });
+            
+            detailsBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const objectCard = this.closest('.object-card');
+                    const objectTitle = objectCard.querySelector('h4').textContent;
+                    const objectDetails = objectCard.querySelector('.object-description').textContent;
+                    const objectCategory = objectCard.querySelector('.object-category').textContent;
+                    const objectDate = objectCard.querySelector('.object-date').textContent;
+                    
+                    alert(`Detalles del objeto:\n\n` +
+                          `Título: ${objectTitle}\n` +
+                          `Categoría: ${objectCategory}\n` +
+                          `Fecha encontrado: ${objectDate}\n` +
+                          `Descripción: ${objectDetails}`);
+                });
+            });
+            
+            // Funcionalidad para opciones de reporte
+            const reportOptions = document.querySelectorAll('.report-option');
+            const reportForm = document.getElementById('report-form');
+            
+            reportOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    reportOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const reportType = this.getAttribute('data-type');
+                    const formTitle = reportForm.querySelector('h3');
+                    
+                    if (reportType === 'perdido') {
+                        formTitle.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Información del Objeto Perdido';
+                        document.querySelector('label[for="object-location"]').textContent = 'Lugar donde se perdió *';
+                    } else {
+                        formTitle.innerHTML = '<i class="fas fa-hand-holding"></i> Información del Objeto Encontrado';
+                        document.querySelector('label[for="object-location"]').textContent = 'Lugar donde se encontró *';
+                    }
+                });
+            });
+            
+            // Envío del formulario de reporte
+            if (reportForm) {
+                reportForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const objectName = document.getElementById('object-name').value;
+                    const reportType = document.querySelector('.report-option.active').getAttribute('data-type');
+                    
+                    alert(`¡Reporte enviado exitosamente!\n\n` +
+                          `Tipo: Objeto ${reportType === 'perdido' ? 'Perdido' : 'Encontrado'}\n` +
+                          `Objeto: ${objectName}\n\n` +
+                          `Hemos recibido tu reporte. Te contactaremos en breve si hay novedades.`);
+                    
+                    // Resetear formulario
+                    reportForm.reset();
+                    // Establecer fecha actual por defecto
+                    const today = new Date().toISOString().split('T')[0];
+                    document.getElementById('object-date').value = today;
+                });
+            }
+            
+            // Establecer fecha actual por defecto
+            const today = new Date().toISOString().split('T')[0];
+            if (document.getElementById('object-date')) {
+                document.getElementById('object-date').value = today;
+            }
+            
+            // Funcionalidad FAQ
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // Cerrar todas las otras respuestas
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        if (ans !== answer) {
+                            ans.style.display = 'none';
+                            ans.previousElementSibling.querySelector('i').classList.remove('fa-chevron-up');
+                            ans.previousElementSibling.querySelector('i').classList.add('fa-chevron-down');
+                        }
+                    });
+                    
+                    // Alternar respuesta actual
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        answer.style.display = 'block';
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+            
+            // Guardar ajustes
+            const saveBtn = document.querySelector('.save-btn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', function() {
+                    alert('¡Configuración guardada exitosamente!');
+                });
+            }
+            
+            // Envío del formulario de contacto
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('¡Mensaje enviado! Te responderemos en un plazo máximo de 24 horas.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
